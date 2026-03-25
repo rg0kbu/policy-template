@@ -32,9 +32,19 @@
             <input type="date" id="approval_date" name="approval_date" required />
           </label>
 
+          <label>
+            Review by Date
+            <input type="date" id="review_by_date" name="review_by_date" required />
+          </label>
+
           <label class="full">
             Title
             <input type="text" id="title" name="title" required />
+          </label>
+
+          <label class="full">
+            Author
+            <input type="text" id="author" name="author" placeholder="Free text" required />
           </label>
 
           <label class="full">
@@ -77,7 +87,7 @@
         </div>
       </form>
 
-      <p class="note">Template is fixed at <code>word_template/Policy_Template.docx</code>.</p>
+      <p class="note">Template is fixed at <code>../Policy Template.docx</code> (with fallback paths configured in backend).</p>
     </section>
   </main>
 
