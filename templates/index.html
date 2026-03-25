@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Document Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Policy Document Generator</h1>
+      <p class="sub">Backend version: submit form data, merge with uploaded policy body, and download a final <code>.docx</code>.</p>
+
+      <form id="policyForm" action="/generate" method="post" enctype="multipart/form-data" novalidate>
+        <div class="grid">
+          <label>
+            Issue Number
+            <input type="text" id="issue_number" name="issue_number" placeholder="e.g. 1" required />
+          </label>
+
+          <label>
+            Effective Date
+            <input type="date" id="effective_date" name="effective_date" required />
+          </label>
+
+          <label>
+            Approval Date
+            <input type="date" id="approval_date" name="approval_date" required />
+          </label>
+
+          <label class="full">
+            Title
+            <input type="text" id="title" name="title" required />
+          </label>
+
+          <label class="full">
+            Category
+            <select id="category" name="category" required>
+              <option value="" selected disabled>Select category</option>
+              {% for option in category_options %}
+              <option value="{{ option }}">{{ option }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label>
+            Code
+            <input type="text" id="code" name="code" maxlength="10" placeholder="e.g. A" required />
+          </label>
+
+          <label class="full">
+            Level
+            <select id="level" name="level" required>
+              <option value="" selected disabled>Select level</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </label>
+
+          <label>
+            Approved By
+            <input type="text" id="approved_by" name="approved_by_display" readonly value="" placeholder="Auto-filled" />
+          </label>
+
+          <label class="full">
+            Upload Policy Body (.docx)
+            <input type="file" id="policy_body" name="policy_body" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Generate & Download</button>
+        </div>
+      </form>
+
+      <p class="note">Template is fixed at <code>word_template/Policy_Template.docx</code>.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
